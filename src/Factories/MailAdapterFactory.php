@@ -7,6 +7,7 @@ namespace Sendportal\Base\Factories;
 use InvalidArgumentException;
 use Sendportal\Base\Adapters\MailgunMailAdapter;
 use Sendportal\Base\Adapters\MailjetAdapter;
+use Sendportal\Base\Adapters\MailKiteMailAdapter;
 use Sendportal\Base\Adapters\PostalAdapter;
 use Sendportal\Base\Adapters\PostmarkMailAdapter;
 use Sendportal\Base\Adapters\SendgridMailAdapter;
@@ -27,6 +28,7 @@ class MailAdapterFactory
         EmailServiceType::MAILJET => MailjetAdapter::class,
         EmailServiceType::SMTP => SmtpAdapter::class,
         EmailServiceType::POSTAL => PostalAdapter::class,
+        EmailServiceType::MAILKITE => MailKiteMailAdapter::class,
     ];
 
     /**

@@ -61,6 +61,16 @@ class QuotaServiceTest extends TestCase
     }
 
     #[Test]
+    public function mailkite_does_not_report_a_quota_exceeded()
+    {
+        // given
+        $emailService = EmailService::factory()->create(['type_id' => EmailServiceType::MAILKITE]);
+
+        // then
+        self::assertFalse($this->quotaService->exceedsQuota($emailService, 100));
+    }
+
+    #[Test]
     public function unlimited_quota()
     {
         // given

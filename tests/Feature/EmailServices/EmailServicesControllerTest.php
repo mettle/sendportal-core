@@ -55,6 +55,61 @@ class EmailServicesControllerTest extends TestCase
     }
 
     #[Test]
+    public function mailkite_email_services_can_be_created_by_authenticated_users()
+    {
+        // given
+        $emailServiceStoreData = [
+            'name' => $this->faker->word(),
+            'type_id' => EmailServiceType::MAILKITE,
+            'settings' => [
+                'key' => Str::random()
+            ]
+        ];
+
+        // when
+        $response = $this
+            ->post(route('sendportal.email_services.store'), $emailServiceStoreData);
+
+        // then
+        $response->assertRedirect();
+        $this->assertDatabaseHas('sendportal_email_services', [
+            'workspace_id' => Sendportal::currentWorkspaceId(),
+            'name' => $emailServiceStoreData['name'],
+            'type_id' => $emailServiceStoreData['type_id']
+        ]);
+    }
+
+    #[Test]
+    public function the_mailkite_options_view_is_returned_by_the_ajax_endpoint()
+    {
+        // when
+        $response = $this->get(route('sendportal.email_services.ajax', EmailServiceType::MAILKITE));
+
+        // then
+        $response->assertOk();
+        $response->assertJsonStructure(['view']);
+        $response->assertSee('settings[key]', false);
+    }
+
+    #[Test]
+    public function the_mailkite_email_service_edit_view_is_accessible_by_authenticated_users()
+    {
+        // given
+        $emailService = EmailService::factory()->create([
+            'workspace_id' => Sendportal::currentWorkspaceId(),
+            'type_id' => EmailServiceType::MAILKITE,
+            'settings' => ['key' => Str::random()],
+        ]);
+
+        // when
+        $response = $this->get(route('sendportal.email_services.edit', $emailService->id));
+
+        // then
+        $response->assertOk();
+        $response->assertSee('settings[key]', false);
+    }
+
+    #[Test]
     public function the_email_service_edit_view_is_accessible_by_authenticated_users()
     {
         // given

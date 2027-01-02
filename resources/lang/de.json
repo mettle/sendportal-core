@@ -224,6 +224,7 @@
     "The Mailgun Email Service requires you to enter a secret": "Der Mailgun-E-Mail-Dienst erfordert die Eingabe eines Passworts",
     "The Mailgun Email Service requires you to enter a zone": "Der Mailgun-E-Mail-Dienst erfordert, dass Sie eine Zone angeben",
     "The Mailjet Email Service requires you to enter a key": "Für den Mailjet-E-Mail-Dienst müssen Sie einen Schlüssel eingeben",
+    "The MailKite Email Service requires you to enter a key": "Der MailKite-E-Mail-Dienst erfordert die Eingabe eines Schlüssels",
     "The message was sent successfully": "Die Nachricht wurde erfolgreich gesendet",
     "No messages selected": "Keine Nachrichten ausgewählt",
     "The messages were sent successfully": "Die Nachrichten wurden erfolgreich gesendet",

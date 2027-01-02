@@ -7,6 +7,7 @@ namespace Tests\Unit\Factories;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Sendportal\Base\Adapters\MailgunMailAdapter;
+use Sendportal\Base\Adapters\MailKiteMailAdapter;
 use Sendportal\Base\Adapters\PostmarkMailAdapter;
 use Sendportal\Base\Adapters\SendgridMailAdapter;
 use Sendportal\Base\Adapters\SesMailAdapter;
@@ -71,6 +72,20 @@ class MailAdapterFactoryTest extends TestCase
 
         // then
         self::assertEquals(SesMailAdapter::class, get_class($adapter));
+    }
+
+    #[Test]
+    public function can_build_a_mailkite_adapter()
+    {
+        // given
+        $emailService = EmailService::factory()->make(['workspace_id' => null, 'type_id' => EmailServiceType::MAILKITE]);
+        $adapterFactory = new MailAdapterFactory();
+
+        // when
+        $adapter = $adapterFactory->adapter($emailService);
+
+        // then
+        self::assertEquals(MailKiteMailAdapter::class, get_class($adapter));
     }
 
     #[Test]

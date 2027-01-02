@@ -225,6 +225,7 @@
     "The Mailgun Email Service requires you to enter a secret": "E-pasta serviss Mailgun pieprasa ievadīt slepeno kodu",
     "The Mailgun Email Service requires you to enter a zone": "E-pasta serviss Mailgun pieprasa ievadīt zonu",
     "The Mailjet Email Service requires you to enter a key": "E-pasta serviss Mailjet pieprasa ievadīt atslēgu",
+    "The MailKite Email Service requires you to enter a key": "E-pasta serviss MailKite pieprasa ievadīt atslēgu",
     "The message was sent successfully": "Ziņojums veiksmīgi nosutīts",
     "No messages selected": "Nav izvēlēti ziņojumi",
     "The messages were sent successfully": "Ziņojumi veiksmīgi nosutīts",
